@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import DateInput from './DateInput.jsx';
+import TimeInput from './TimeInput.jsx';
 
 const DEFAULT_FORM = {
   roomId: '1',
@@ -108,12 +109,22 @@ export default function BookingForm({rooms: initialRooms = [], prefill = null, o
         <div className="form-row">
           <div className="form-group">
             <label htmlFor="booking-start">Từ</label>
-            <input id="booking-start" type="time" className="form-control" {...field('startTime')} />
+            <TimeInput
+              id="booking-start"
+              value={form.startTime}
+              onChange={(nextTime) => setForm({...form, startTime: nextTime})}
+              className="form-date-control"
+            />
           </div>
 
           <div className="form-group">
             <label htmlFor="booking-end">Đến</label>
-            <input id="booking-end" type="time" className="form-control" {...field('endTime')} />
+            <TimeInput
+              id="booking-end"
+              value={form.endTime}
+              onChange={(nextTime) => setForm({...form, endTime: nextTime})}
+              className="form-date-control"
+            />
           </div>
         </div>
 

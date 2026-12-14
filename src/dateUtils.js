@@ -5,3 +5,8 @@ export function formatDateVN(isoDate) {
   const [year, month, day] = parts;
   return `${day}/${month}/${year}`;
 }
+
+export function formatTime24(timeValue) {
+  if (!timeValue || typeof timeValue !== 'string') return '';
+  return timeValue.slice(0, 5);
+}
